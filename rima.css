@@ -1,0 +1,182 @@
+/* All rules are scoped to the standalone Rabbita math-field binding. */
+.rima-field {
+  position: relative;
+  min-width: 0;
+  cursor: text;
+  color: inherit;
+  --math-font: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+}
+.rima-native {
+  box-sizing: border-box;
+  appearance: none;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 14px/1.45 ui-monospace, "Cascadia Code", monospace;
+  width: 100%;
+  padding: 0;
+  height: 38px;
+  outline: none;
+}
+.rima-field:not(.raw) .rima-native {
+  position: absolute;
+  opacity: 0;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+.rima-field.raw .rima-display { display: none }
+.rima-display {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+.rima-math { font: var(--math-size, 23px)/1.25 var(--math-font); white-space: nowrap; letter-spacing: 0 }
+.rima-row { display: inline-block; white-space: nowrap }
+.rima-math .mi { font: italic 1.04em/1.15 "Times New Roman", Georgia, serif; padding-right: .045em }
+.rima-math .mn { font-variant-numeric: lining-nums }
+.rima-math .mo { margin: 0 .13em }
+.rima-math .mo:first-child, .rima-math .rima-stop:first-child + .mo { margin-left: 0; margin-right: .05em }
+.rima-math .mr { margin: 0 .23em }
+.rima-math .mf { font-style: normal; margin: 0 .045em 0 .18em }
+.rima-math .md { margin: 0 .03em }
+.rima-math .ms { font-size: .47em }
+.rima-math .ml { font-size: 1.45em; line-height: 1; vertical-align: -.13em }
+.rima-math .mt { font-family: "Cambria Math", serif }
+.rima-math .msup, .rima-math .msub {
+  display: inline-block;
+  position: relative;
+  font-size: max(.7em, 11px);
+  padding: 0 .13em 0 .075em;
+  vertical-align: .58em;
+  min-width: .28em;
+  line-height: 1;
+}
+.rima-math .msub { vertical-align: -.35em }
+.rima-math .mfrac {
+  display: inline-flex;
+  vertical-align: middle;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  margin: -.02em .1em .08em;
+  line-height: 1.04;
+  font-size: max(.83em, 12px);
+}
+.rima-math .mnum, .rima-math .mden { padding: .055em .16em; min-width: .72em }
+.rima-math .mnum { border-bottom: .065em solid currentColor }
+.rima-math .mroot { display: inline-flex; align-items: baseline }
+.rima-math .mroot-body { border-top: .055em solid currentColor; padding: 0 .1em 0 .04em }
+.rima-math .mroot-sign { font-family: "Cambria Math", serif; font-size: 1.14em; line-height: 1; margin-right: -.045em }
+.rima-math .mdegree { font-size: max(.6em,11px); transform: translate(.35em,-.8em) }
+.rima-math .selected { background: var(--selection, #f5ceec) }
+.rima-slot { display:inline-block; width:.66em; height:.89em; vertical-align:-.04em; background:var(--selection,#f5ceec); border-radius:2px }
+.rima-placeholder { color:var(--muted,#756e67); font-size:14px }
+.rima-row.rima-current { position:relative; isolation:isolate }
+.rima-current::before {
+  content:"";
+  position:absolute;
+  inset:0 -.11em;
+  z-index:-1;
+  border-radius:.16em;
+  background:color-mix(in srgb,var(--accent,#9e1084) 12%,transparent);
+  pointer-events:none;
+}
+.rima-current[data-slot="formula"]::before { background:transparent }
+.rima-stop { display:inline-block; position:relative; width:0; height:0; vertical-align:baseline; pointer-events:none }
+.rima-caret {
+  position:absolute;
+  top:-.84em;
+  height:1.05em;
+  width:1.65px;
+  left:-.825px;
+  border-radius:.6px;
+  background:var(--accent,#9e1084);
+  z-index:2;
+  pointer-events:none;
+}
+.rima-math.compact { font-size: min(var(--math-size, 23px),19px) }
+.rima-math .mlimits { display:inline-grid; grid-template-columns: 1fr; grid-template-rows:auto auto auto; align-items:center; justify-items:center; vertical-align:middle; margin:0 .16em }
+.rima-math .mlimits .upper { grid-row:1 }
+.rima-math .mlimits .ml { grid-row:2 }
+.rima-math .mlimits .lower { grid-row:3 }
+.rima-math .mlimits :is(.upper,.lower) { font-size:max(.64em,12px); line-height:1.1 }
+.rima-math .mcases { display:inline-flex; vertical-align:middle; align-items:center }
+.rima-math .case-brace { font-family:"Times New Roman",serif; font-weight:normal; margin:0 -.065em; transform:scaleX(.62); line-height:.93 }
+.rima-math .cases-body { display:inline-grid; grid-template-columns:auto auto; align-items:baseline; gap:.3em .85em }
+.rima-math .cases-body .mf { font-size:.9em }
+
+/* Optional self-contained editor. Host applications can supply the custom
+   properties below. The field and its low-level bindings also work alone. */
+.rima-editor {
+  --rima-accent:var(--accent,#9e1084);
+  --rima-soft:var(--muted,#675f59);
+  --rima-surface:var(--key,#fdfcf9);
+  --rima-base:var(--rail,#eeeae4);
+  --rima-active:var(--accent-wash,#f2dfed);
+  --math-size:clamp(28px,4vw,38px);
+  font:14px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei UI",Arial,sans-serif;
+  background:var(--rima-surface);
+  color:var(--ink,#1d1b1b);
+  padding:clamp(14px,3vw,28px);
+  border-radius:10px;
+  min-width:0;
+  container-type:inline-size;
+}
+.rima-editor *, .rima-editor *::before { box-sizing:border-box }
+.rima-editor button {
+  border:0;
+  padding:0 10px;
+  height:36px;
+  border-radius:6px;
+  font:inherit;
+  color:inherit;
+  background:transparent;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.rima-editor :is(button,.rima-native):focus-visible { outline:2px solid var(--rima-accent); outline-offset:1px }
+.rima-editor button:disabled { opacity:.35; cursor:default }
+.rima-editor .rima-toolbar, .rima-editor .rima-export-header {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  color:var(--rima-soft);
+  font-size:13px;
+}
+.rima-editor .rima-mode { color:var(--rima-accent); background:var(--rima-active) }
+.rima-editor .rima-context { margin-right:auto; font-weight:500; color:var(--rima-soft) }
+.rima-editor:focus-within .rima-context { color:var(--rima-accent) }
+.rima-editor .rima-field { display:grid; align-items:center; min-height:146px; padding:16px 4px }
+.rima-editor .rima-field.raw .rima-native { font-size:17px; padding:0 6px; min-height:50px }
+.rima-editor .rima-keys, .rima-editor .rima-exports { display:grid; gap:5px; grid-template-columns:repeat(12,minmax(0,1fr)) }
+.rima-editor .rima-keys button { color:inherit; background:var(--rima-base); height:46px; padding:0; font:20px/1 "Cambria Math","Times New Roman",serif }
+.rima-editor .rima-export-header { justify-content:space-between; margin:25px 1px 9px }
+.rima-editor .rima-status { color:var(--rima-accent) }
+.rima-editor .rima-exports { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.rima-editor .rima-format { display:grid; grid-template-columns:1fr 36px; border-radius:6px; background:var(--rima-base) }
+.rima-editor .rima-format button { color:var(--rima-accent); height:42px; font-weight:500 }
+.rima-editor .rima-format .rima-save { color:var(--rima-soft); font-size:20px; padding:0 }
+.rima-editor button:hover:not(:disabled) { background:var(--rima-active); color:var(--rima-accent) }
+.rima-editor button:active:not(:disabled) { background:var(--rima-accent); color:white }
+@container (max-width:590px) {
+  .rima-editor .rima-keys { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .rima-editor .rima-exports { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .rima-editor .rima-toolbar { font-size:12px }
+  .rima-editor .rima-toolbar button { padding:0 6px }
+  .rima-editor .rima-field { min-height:116px }
+}
+@container (max-width:310px) {
+  .rima-editor .rima-toolbar { flex-wrap:wrap }
+  .rima-editor .rima-context { flex:1 0 100% }
+  .rima-editor .rima-toolbar .rima-mode { margin-left:auto }
+}

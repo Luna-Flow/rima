@@ -1,0 +1,12 @@
+{
+  "name": "rima-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "moon build --target js --release src/demo && node scripts/standalone.mjs",
+    "test": "moon test --target js src && npm run build && node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

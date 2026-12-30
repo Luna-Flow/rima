@@ -1,0 +1,9 @@
+import {
+  "Luna-Flow/rima",
+  "Luna-Flow/rima/field",
+  "moonbit-community/rabbita",
+  "moonbit-community/rabbita/html",
+  "moonbit-community/rabbita/cmd",
+}
+
+supported_targets = "js"

@@ -1,0 +1,56 @@
+// Generated file, DON'T EDIT IT
+package "Luna-Flow/rima/field"
+
+import {
+  "Luna-Flow/rima",
+  "moonbit-community/rabbita/cmd",
+  "moonbit-community/rabbita/html",
+}
+
+// Values
+pub fn focus(String, @rima.Field) -> @cmd.Cmd
+
+pub fn input(id~ : String, @rima.Field, @cmd.Emit[Event], label~ : String, editing? : Bool, raw? : Bool, native_keyboard? : Bool, placeholder? : String) -> @html.Html
+
+pub fn output(String, @rima.Field, Format) -> String
+
+pub fn structured_selection(String, @rima.Field) -> @rima.Field
+
+pub fn svg(String) -> String
+
+pub fn transfer(String, @rima.Field, Format, download? : Bool, filename? : String, done_~ : (Bool) -> @cmd.Cmd) -> @cmd.Cmd
+
+pub fn transfer_image(String, png~ : Bool, filename? : String, done_~ : (Bool) -> @cmd.Cmd) -> @cmd.Cmd
+
+pub fn typeset(@rima.Field, editing? : Bool) -> @html.Html
+
+// Errors
+
+// Types and methods
+pub(all) enum Event {
+  Changed(@rima.Field)
+  Transform((@rima.Field) -> @rima.Field)
+  Focus
+  Blur
+  Submit
+  Undo
+  Redo
+  Backspace
+  Previous
+  Next
+  Escape
+}
+
+#derive(Eq)
+pub(all) enum Format {
+  Latex
+  Typst
+  MathML
+  Svg
+}
+pub fn Format::extension(Self) -> String
+pub fn Format::label(Self) -> String
+
+// Type aliases
+
+// Traits

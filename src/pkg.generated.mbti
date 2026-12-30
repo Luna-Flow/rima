@@ -1,0 +1,86 @@
+// Generated file, DON'T EDIT IT
+package "Luna-Flow/rima"
+
+// Values
+pub fn layout(String) -> Layout
+
+pub fn to_latex(String) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub struct Field {
+  source : String
+  tree : Layout
+  anchor : Int32
+  head : Int32
+  // private fields
+}
+pub fn Field::active_slot(Self) -> Int32
+pub fn Field::adopt(Self, String, Int32) -> Self
+pub fn Field::can_redo(Self) -> Bool
+pub fn Field::can_undo(Self) -> Bool
+pub fn Field::caret_offset(Self) -> Int32
+pub fn Field::context(Self) -> String
+pub fn Field::erase(Self, forward? : Bool) -> Self
+pub fn Field::fraction(Self) -> Self
+pub fn Field::hit(Self, Int32, Int32, selecting? : Bool) -> Self
+pub fn Field::insert(Self, String) -> Self
+pub fn Field::keypad(Self, String) -> Self
+pub fn Field::latex(Self) -> String
+pub fn Field::mathml(Self) -> String
+pub fn Field::new(String) -> Self
+pub fn Field::place(Self, Int32, selecting? : Bool) -> Self
+pub fn Field::position(Self) -> Int32
+pub fn Field::range(Self) -> (Int32, Int32)
+pub fn Field::redo(Self) -> Self
+pub fn Field::replace(Self, String, Int32, Int32) -> Self
+pub fn Field::select(Self, Int32, Int32) -> Self
+pub fn Field::selected(Self) -> String
+pub fn Field::slot_kind(Self, Int32) -> String
+pub fn Field::step(Self, Bool, selecting? : Bool) -> Self
+pub fn Field::structured(Self) -> Self
+pub fn Field::tab(Self, backward? : Bool) -> Self?
+pub fn Field::template(Self, String) -> Self
+pub fn Field::type_key(Self, String) -> Self
+pub fn Field::typst(Self) -> String
+pub fn Field::undo(Self) -> Self
+pub fn Field::vertical(Self, Bool) -> Self?
+pub fn Field::wrap(Self, String, String) -> Self
+
+#derive(Eq)
+pub struct Layout {
+  start : Int32
+  end : Int32
+  shape : Shape
+}
+
+#derive(Eq)
+pub(all) enum Role {
+  Variable
+  Digit
+  Operator
+  Relation
+  Function
+  Delimiter
+  Space
+  Literal
+  Large
+}
+
+#derive(Eq)
+pub(all) enum Shape {
+  Glyph(Role, String)
+  Row(Array[Layout])
+  Fraction(Layout, Layout)
+  Radical(Layout, Layout?)
+  Limits(String, Int32, Array[Layout])
+  Cases(Array[(Layout, Layout)])
+  Script(Layout, Bool)
+  Group(Layout)
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,19 @@
+// Generated file, DON'T EDIT IT
+package "Luna-Flow/rima/component"
+
+import {
+  "moonbit-community/rabbita",
+  "moonbit-community/rabbita/cmd",
+  "moonbit-community/rabbita/html",
+}
+
+// Values
+pub fn editor(id~ : String, value? : String, label? : String, chinese? : Bool, on_change? : (String) -> @cmd.Cmd, on_submit? : (String) -> @cmd.Cmd) -> @rabbita.Val[@html.Html]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
