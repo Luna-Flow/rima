@@ -8,14 +8,20 @@
 
 ## Run the offline editor
 
-Use a recent MoonBit toolchain with workspace support and Node.js 20 or later. From a standalone checkout, run the following.
+Use Git, a recent MoonBit toolchain and Node.js 20 or later. For a standalone checkout, run the following from a directory outside any MoonBit workspace.
 
 ```sh
+git clone https://github.com/Luna-Flow/rima.git
+cd rima
 npm ci
 npm run build
 ```
 
-Open `dist/RIMA.html` or `dist/RIMA.zh-CN.html`. The demo runs locally in a browser. Use `npm test` for the core and browser tests. Set `BROWSER_PATH` if Chromium, Chrome or Edge is installed in a custom location. The MoonBit core tests also run without Node on `native`, `wasm` and `wasm-gc`.
+Open `dist/RIMA.html` (English) or `dist/RIMA.zh-CN.html` (simplified Chinese) directly in a browser. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
+
+Run `npm test` for the core and browser tests. Install Chrome, Edge or Chromium and set `BROWSER_PATH` to its executable if it lives outside the standard paths. The core tests also run with `moon test --target native src`, `moon test --target wasm src` or `moon test --target wasm-gc src`.
+
+When RIMA is the [LunaGraph submodule](https://github.com/Luna-Flow/luna_graph#build-from-source), run `npm ci` and `npm run standalone` from **luna_graph/**. That workspace writes the editor and the calculator to the same `dist/` directory.
 
 ## Rabbita component
 

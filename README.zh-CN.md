@@ -6,9 +6,22 @@ RIMA 是 Rich Input for Mathematical Authoring 的缩写。可以把它作为完
 
 ![公式编辑器中的上标光标和输入源码](demo.zh-CN.png)
 
-## 试用
+## 构建离线编辑器
 
-在独立仓库中使用近期版本的 MoonBit 和 Node.js 20 或更高版本，执行 `npm ci` 和 `npm run build`。打开 `dist/RIMA.zh-CN.html` 即可离线编辑。`npm test` 会运行核心和浏览器测试。浏览器装在非标准路径时，请设置 `BROWSER_PATH`。
+准备 Git、近期版本的 MoonBit 和 Node.js 20 或更高版本。在已有 MoonBit 工作区之外的目录中执行以下命令。
+
+```sh
+git clone https://github.com/Luna-Flow/rima.git
+cd rima
+npm ci
+npm run build
+```
+
+双击 `dist/RIMA.zh-CN.html` 打开中文版，或打开 `dist/RIMA.html` 使用英文版。如果 Windows PowerShell 拦截 `npm.ps1`，可将命令中的 `npm` 换成 `npm.cmd`。
+
+运行 `npm test` 检查编辑核心和浏览器交互。浏览器测试需要 Chrome、Edge 或 Chromium，安装在非默认位置时请将 `BROWSER_PATH` 指向可执行文件。只测试核心可用 `moon test --target native src`，也可将目标换成 `wasm` 或 `wasm-gc`。
+
+如果使用 [LunaGraph 中的 RIMA 子模块](https://github.com/Luna-Flow/luna_graph/blob/main/README.zh-CN.md#从源码构建)，请在 **luna_graph/** 根目录运行 `npm ci` 和 `npm run standalone`，编辑器和计算器会一起生成在 `dist/` 下。
 
 ## 嵌入
 
