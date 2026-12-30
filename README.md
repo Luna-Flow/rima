@@ -60,6 +60,8 @@ For a custom host, `Luna-Flow/rima/field` provides `input` and `typeset`. Apply 
 
 RIMA covers a practical subset of mathematical LaTeX, including fractions, roots, scripts, sum and product limits, cases, named functions and common Unicode shortcuts. The [MathLive commands](https://mathlive.io/mathfield/guides/commands/) and [shortcuts](https://mathlive.io/mathfield/guides/shortcuts/) informed the interactions. RIMA has an independent implementation and does not expand arbitrary TeX macros or evaluate mathematics.
 
+Calculator spellings include `asin`, `acos`, `atan`, `asinh`, `acosh`, `atanh`, `hypot` and `atan2`. For example, `asin(x)` exports as `\arcsin(x)` and `atan2(y,x)` as `\operatorname{atan2}(y,x)`. The editable source and its caret offsets stay intact. Use braces for a multi-digit TeX superscript, as in `x^{12}`.
+
 Outputs include normalized LaTeX, [Typst math](https://typst.app/docs/reference/math/), [presentation MathML](https://www.w3.org/TR/mathml-core/) and standalone SVG. Typst and MathML describe the displayed structure. A complete formula gives the most portable output. SVG uses text and vector rules. A receiving system with different math fonts may substitute glyphs. Clipboard permissions and vector paste support depend on the browser and receiving application. Use the download arrow for a file.
 
 Apache-2.0 · [License](LICENSE) · [Notices](NOTICE)

@@ -38,7 +38,14 @@ fn operand_start(s : String, pos : Int32) -> Int32 {
         count += 1
         continue
       }
-      let mut k = i
+      let mut k = if c == ')' &&
+        i >= 5 &&
+        s.get_char(i - 5) == Some('a') &&
+        part(s, i - 5, i) == "atan2" {
+        i - 1
+      } else {
+        i
+      }
       while k > 0 && s.get_char(k - 1) is Some(ch) && ch.is_ascii_alphabetic() {
         k -= 1
       }

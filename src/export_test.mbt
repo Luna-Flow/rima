@@ -30,3 +30,56 @@ test "preserve text, escape markup, normalize only live math" {
   assert_eq(atom.adopt(atom.source, atom.head).context(), "superscript")
   assert_eq(atom.adopt(atom.source, atom.head).source, "x^2")
 }
+
+///|
+test "calculator inverse names are function atoms and stay aligned across editing and export" {
+  for
+    (name, tex) in [
+      ("asin", "\\arcsin"),
+      ("acos", "\\arccos"),
+      ("atan", "\\arctan"),
+      ("asinh", "\\operatorname{asinh}"),
+      ("arcsinh", "\\operatorname{arcsinh}"),
+      ("acosh", "\\operatorname{acosh}"),
+      ("arccosh", "\\operatorname{arccosh}"),
+      ("atanh", "\\operatorname{atanh}"),
+      ("arctanh", "\\operatorname{arctanh}"),
+      ("hypot", "\\operatorname{hypot}"),
+      ("atan2", "\\operatorname{atan2}"),
+    ] {
+    let arg = if name == "atan2" || name == "hypot" { "(y,x)" } else { "(x)" }
+    let source = name + arg
+    let mut f = @rima.Field::new("")
+    for c in source {
+      f = f.insert(c.to_string())
+      assert_true(f.tree == @rima.layout(f.source))
+    }
+    assert_eq(f.latex(), tex + arg)
+    assert_eq(f.source, source)
+    assert_true(f.mathml().contains("mathvariant=\"normal\">" + name + "</mi>"))
+    assert_true(f.type_key("/").source.has_prefix("\\frac{" + source + "}"))
+    assert_true(
+      f
+      .typst()
+      .contains(
+        if name == "asin" {
+          "arcsin"
+        } else if name == "acos" {
+          "arccos"
+        } else if name == "atan" {
+          "arctan"
+        } else {
+          name
+        },
+      ),
+    )
+  }
+  assert_eq(
+    @rima.to_latex("\\text{asin(x)}+basin(x)+\\asin(x)"),
+    "\\text{asin(x)}+basin(x)+\\arcsin(x)",
+  )
+  let old = @rima.Field::new("atan2(y,x)")
+  let other = old.adopt("atan3(y,x)", 5)
+  assert_true(other.tree == @rima.layout(other.source))
+  assert_true(other.adopt(old.source, 5).tree == old.tree)
+}

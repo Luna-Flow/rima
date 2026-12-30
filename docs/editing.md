@@ -43,7 +43,7 @@ The reusable component exposes `on_change` for source changes. Navigation alone 
 1. Find the changed region without splitting a surrogate pair.
 2. Try the smallest enclosing paired row in groups, scripts, roots or fractions. A changed closing boundary forces a retry in its parent. Bare arguments, case separators and limit attachments are reparsed by their owner.
 3. Restart after a complete one-character separator or at the row start. Resume sharing only at a matching atom boundary in the unchanged suffix at the same depth. The preceding letter class must agree where the word recognizer looks behind.
-4. Reuse untouched nodes at unchanged offsets. Rebase absolute positions, including the end of a large operator, if the suffix moved. Equal-length ASCII digit replacement preserves cursor topology. Other edits rebuild the position index.
+4. Reuse untouched nodes at unchanged offsets. Rebase absolute positions, including the end of a large operator, if the suffix moved. Equal-length ASCII digit replacement preserves cursor topology unless it can create or break a named function such as `atan2`. Changes at such a boundary rebuild the position index.
 
 A local rescan can avoid most parsing while the whole edit still costs linear time for prefix comparison, array copies, offset rebasing or index construction. Partial parsing never simplifies algebra. For example, replacing `x/x` by `1` would change its domain.
 

@@ -52,6 +52,8 @@ fn export_glyph(role : Role, s : String, ml : Bool) -> String {
   }
   match role {
     Space => ""
+    Function if s is ("asin" | "acos" | "atan") => "arc" + s[1:].to_owned()
+    Function if operator_alias(s) is Some(_) => quoted(s)
     Function if builtin(s) || s is ("sqrt" | "abs" | "ceil" | "floor") => s
     Function | Literal => quoted(s)
     Variable =>

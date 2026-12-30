@@ -212,12 +212,17 @@ fn is_letter_before(s : String, at : Int32) -> Bool {
 
 ///|
 fn Change::same_index(c : Change) -> Bool {
-  // All ASCII digits have exactly the same transitions, including
-  // inside command arguments. Digits never alter a brace or a slot.
+  // Digit substitutions preserve slots, except that the 2 of atan2
+  // joins the preceding letters into a single named function.
   if c.shift != 0 {
     return false
   }
   for i = c.start; i < c.end; i = i + 1 {
+    if i >= 4 &&
+      c.source.get_char(i - 4) == Some('a') &&
+      part(c.source, i - 4, i) == "atan" {
+      return false
+    }
     guard c.old.get_char(i) is Some(x) &&
       x.is_ascii_digit() &&
       c.source.get_char(i) is Some(y) &&

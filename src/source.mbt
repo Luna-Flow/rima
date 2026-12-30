@@ -53,6 +53,38 @@ fn command_end(s : String, start : Int32) -> Int32 {
 }
 
 ///|
+/// Common names typed on a calculator. Translate only whole function names.
+/// Source offsets and named operators in user-provided LaTeX stay intact.
+fn operator_alias(name : String) -> String? {
+  match name {
+    "asin" => Some("\\arcsin")
+    "acos" => Some("\\arccos")
+    "atan" => Some("\\arctan")
+    "asinh"
+    | "arcsinh"
+    | "acosh"
+    | "arccosh"
+    | "atanh"
+    | "arctanh"
+    | "hypot"
+    | "atan2" => Some("\\operatorname{" + name + "}")
+    _ => None
+  }
+}
+
+///|
+fn calculator_end(s : String, start : Int32, end : Int32) -> Int32 {
+  if end - start == 4 &&
+    s.get_char(end) == Some('2') &&
+    s.get_char(end + 1) == Some('(') &&
+    part(s, start, end) == "atan" {
+    end + 1
+  } else {
+    end
+  }
+}
+
+///|
 fn builtin(s : String) -> Bool {
   match s {
     "sin"
@@ -72,7 +104,7 @@ fn builtin(s : String) -> Bool {
     | "sinh"
     | "cosh"
     | "tanh" => true
-    _ => false
+    _ => operator_alias(s) is Some(_)
   }
 }
 
@@ -116,11 +148,12 @@ pub fn to_latex(source : String) -> String {
         "\\(" | "\\)" | "\\[" | "\\]" => ()
         "\\sqrt" if s.get_char(end) == Some('(') =>
           buf.write_string("\\operatorname{sqrt}")
-        _ => buf.write_string(cmd)
+        _ =>
+          buf.write_string(operator_alias(part(s, i + 1, end)).unwrap_or(cmd))
       }
       i = end
     } else if ch.is_ascii_alphabetic() {
-      let end = word_end(s, i)
+      let end = calculator_end(s, i, word_end(s, i))
       let name = part(s, i, end)
       let call = s.get_char(end) == Some('(')
       if name == "pi" ||
@@ -128,8 +161,12 @@ pub fn to_latex(source : String) -> String {
           builtin(name) &&
           (call || s.get_char(end) == Some(' ') || s.get_char(end) == Some('^'))
         ) {
-        buf.write_char('\\')
-        buf.write_string(name)
+        if operator_alias(name) is Some(tex) {
+          buf.write_string(tex)
+        } else {
+          buf.write_char('\\')
+          buf.write_string(name)
+        }
       } else if call &&
         (name == "sqrt" || name == "abs" || name == "floor" || name == "ceil") {
         buf.write_string("\\operatorname{" + name + "}")

@@ -208,6 +208,7 @@ fn Reader::read_atom(self : Reader, depth : Int32) -> Layout {
               v.is_ascii_alphabetic() {
           end += 1
         }
+        end = calculator_end(s, start, end)
         let name = part(s, start, end)
         let begins_word = start == 0 ||
           !(s.get_char(start - 1) is Some(prev) && prev.is_ascii_alphabetic())
