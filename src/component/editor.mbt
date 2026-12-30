@@ -11,12 +11,14 @@ priv struct State {
   raw : Bool
   focused : Bool
   notice : String
+  page : Int32
   seq : Int32
 }
 
 ///|
 priv enum Action {
   Edit(@field.Event)
+  Page(Int32)
   Key(String)
   Source
   Send(@field.Format, Bool)
@@ -28,6 +30,7 @@ priv enum Action {
 priv struct Options {
   id : String
   label : String
+  workspace : Bool
   chinese : Bool
   on_change : ((String) -> Cmd)?
   on_submit : ((String) -> Cmd)?
@@ -93,6 +96,14 @@ fn Options::update(
       }
     Source =>
       set(if m.raw { @field.structured_selection(o.id, f) } else { f }, !m.raw)
+    Page(page) => ({ ..m, page, }, none)
+    Key("enter") => {
+      let submit = if o.on_submit is Some(cb) { cb(f.source) } else { none }
+      (
+        { ..m, focused: false, raw: false, page: 0, },
+        @cmd.batch([@cmd.custom_cmd(_ => blur(o.id)), submit]),
+      )
+    }
     Key(key) => {
       let selected = if m.raw {
         @field.structured_selection(o.id, f)
@@ -133,11 +144,14 @@ fn Options::update(
 /// Mount from inside a Rabbita application. Each instance owns its editing
 /// history and focus, and needs a distinct DOM id. Callbacks receive the
 /// exact source, including incomplete input. See rima.css for styling.
+/// Use workspace=true only for the single-editor standalone shell with
+/// scripts/workspace.css. Embedded editors keep the compact layout.
 pub fn editor(
   id~ : String,
   value~ : String = "",
   label~ : String = "",
   chinese~ : Bool = false,
+  workspace~ : Bool = false,
   on_change? : (String) -> Cmd,
   on_submit? : (String) -> Cmd,
 ) -> @rabbita.Val[Html] {
@@ -148,12 +162,13 @@ pub fn editor(
   } else {
     "Math expression"
   }
-  let o : Options = { id, label, chinese, on_change, on_submit, }
+  let o : Options = { id, label, workspace, chinese, on_change, on_submit, }
   let m : State = {
     field: @rima.Field::new(value),
     raw: false,
     focused: false,
     notice: "",
+    page: 0,
     seq: 0,
   }
   let (state, emit) = @rabbita.create_state(m, update=(m, a, emit) => {

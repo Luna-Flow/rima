@@ -4,7 +4,11 @@
 
 [简体中文](README.zh-CN.md) · [Editing contract](docs/editing.md) · [Core API](src/pkg.generated.mbti) · [Browser adapter](src/field/pkg.generated.mbti)
 
-![RIMA with an editable fraction and a live source preview](demo.png)
+![Formula and LaTeX source on the left, math keypad on the right](demo.png)
+
+- **Edit** the formula directly or click the LaTeX source below it. The formula updates as you type.
+- **Switch keypads** with `123` for numbers and common operators, `ƒ(x)` for functions, sums and inequalities, or `ABC` for letters. On narrow screens the keypad moves below the editor.
+- **Export** as LaTeX, Typst, MathML or SVG. Next to each format, click the overlapping pages to copy or the arrow pointing into a tray to download a file.
 
 ## Run the offline editor
 
@@ -35,7 +39,9 @@ fn main {
 }
 ```
 
-Each instance needs a unique input ID. `value` sets the initial source. `label` is the accessible name. `chinese=true` switches labels to simplified Chinese. Optional `on_change` and `on_submit` functions receive the source and return a Rabbita command. See the [working demo](src/demo/main.mbt). The component includes structural keys, source mode, undo, redo, and copy and download actions.
+Each instance needs a unique input ID. `value` sets the initial source. `label` is the accessible name. `chinese=true` switches labels to simplified Chinese. Optional `on_change` and `on_submit` functions receive the source and return a Rabbita command. The component includes structural keys, source mode, undo, redo, and copy and download actions.
+
+The [standalone demo](src/demo/main.mbt) shown above uses `workspace=true` and the [standalone stylesheet](scripts/workspace.css). The embedding example uses the default compact layout and supports multiple instances on one page.
 
 ## Editing model
 
@@ -68,6 +74,6 @@ RIMA covers a practical subset of mathematical LaTeX, including fractions, roots
 
 Calculator spellings include `asin`, `acos`, `atan`, `asinh`, `acosh`, `atanh`, `hypot` and `atan2`. For example, `asin(x)` exports as `\arcsin(x)` and `atan2(y,x)` as `\operatorname{atan2}(y,x)`. The editable source and its caret offsets stay intact. Use braces for a multi-digit TeX superscript, as in `x^{12}`.
 
-Outputs include normalized LaTeX, [Typst math](https://typst.app/docs/reference/math/), [presentation MathML](https://www.w3.org/TR/mathml-core/) and standalone SVG. Typst and MathML describe the displayed structure. A complete formula gives the most portable output. SVG uses text and vector rules. A receiving system with different math fonts may substitute glyphs. Clipboard permissions and vector paste support depend on the browser and receiving application. Use the download arrow for a file.
+Outputs include normalized LaTeX, [Typst math](https://typst.app/docs/reference/math/), [presentation MathML](https://www.w3.org/TR/mathml-core/) and standalone SVG. Typst and MathML describe the displayed structure. A complete formula gives the most portable output. SVG uses text and vector rules. A receiving system with different math fonts may substitute glyphs. Clipboard permissions and vector paste support depend on the browser and receiving application.
 
 Apache-2.0 · [License](LICENSE) · [Notices](NOTICE)

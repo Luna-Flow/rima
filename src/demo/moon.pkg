@@ -1,7 +1,6 @@
 import {
   "Luna-Flow/rima/component",
   "moonbit-community/rabbita",
-  "moonbit-community/rabbita/cmd",
 }
 
 supported_targets = "js"

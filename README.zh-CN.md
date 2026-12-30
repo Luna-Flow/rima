@@ -4,7 +4,11 @@ RIMA 是 Rich Input for Mathematical Authoring 的缩写。可以把它作为完
 
 [English](README.md) · [光标与编辑规范](docs/editing.md) · [完整组件](src/component) · [示例](src/demo/main.mbt)
 
-![公式编辑器中的上标光标和输入源码](demo.zh-CN.png)
+![左侧编辑公式和 LaTeX，右侧使用数学键盘](demo.zh-CN.png)
+
+- **编辑**　点公式直接输入，或点下方的 LaTeX 源码修改。编辑源码时，上方公式会同步更新。
+- **键盘**　用 `123` 输入数字和常用运算符，切到 `ƒ(x)` 输入函数、求和或不等式，切到 `ABC` 输入字母。窄屏上键盘移到编辑区下方。
+- **导出**　LaTeX、Typst、MathML 和 SVG 各有两个按钮。点双页图标复制，点带托盘的向下箭头下载文件。
 
 ## 构建离线编辑器
 
@@ -36,6 +40,8 @@ fn main {
 ```
 
 `on_change` 接收修改后的源码，`on_submit` 接收回车提交的源码，两者返回 Rabbita 命令。需要自行设计键盘或工具栏时可以使用 `Luna-Flow/rima/field`。源文本、结构、光标与撤销历史由 `Luna-Flow/rima` 维护。
+
+上图展示的是[独立演示页](src/demo/main.mbt)，它启用 `workspace=true` 并加载[独立页面样式](scripts/workspace.css)。上面的嵌入示例默认使用紧凑布局，同一页面可放置多个实例。
 
 ## 输入与导出
 
